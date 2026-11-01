@@ -30,8 +30,7 @@ voice1-central.local
 web1-central.local
 orch.local
 repo.local
-monitor.local
-voicebot1.local"
+monitor.local"
 
 standalone_server="union1-east.local"
 
