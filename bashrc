@@ -63,6 +63,8 @@ fi
 # cat alias
 if [ -n "$(command -v batcat 2>&1)" ]; then
   alias cat="batcat"
+  alias catp="batcat --paging=auto"
+  alias catpf="batcat --style=full --paging=auto"
 fi
 
 #grep alias
