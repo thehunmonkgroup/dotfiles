@@ -28,6 +28,9 @@
     ~/bin/ix:
       create: true
       path: bin/ix
+    ~/.config/bat/config:
+      create: true
+      path: bat/config
     ~/.config/git/config:
       create: true
       path: git/config
