@@ -40,9 +40,6 @@
     ~/.bashrc.d/awscli.sh:
       create: true
       path: bashrc.d/awscli.sh
-    ~/.bashrc.d/codex-session-picker.sh:
-      create: true
-      path: bashrc.d/codex-session-picker.sh
     ~/.bashrc.d/bash-completion.sh:
       create: true
       path: bashrc.d/bash-completion.sh
@@ -97,9 +94,6 @@
     ~/.bashrc.d/rustup.sh:
       create: true
       path: bashrc.d/rustup.sh
-    ~/.bashrc.d/quine.sh:
-      create: true
-      path: bashrc.d/quine.sh
     ~/.bashrc.d/rvm.sh:
       create: true
       path: bashrc.d/rvm.sh
