@@ -79,11 +79,14 @@ Host web1-central.al-staging.com
 Host web1-central.apartmentlines.com web1-central.al-staging.com
   Hostname 10.1.3.31
 
+Host voicebot1.apartmentlines.com voicebot1.al-staging.com
+  Hostname 10.10.21.10
+
 # Apartment Lines staging gateways.
 Host gw-admin.al-staging.com
   Hostname gw-admin.al-staging.com
 
-Host !gw-admin.al-staging.com orch.al-staging.com repo.al-staging.com monitor.al-staging.com xylil.al-staging.com
+Host !gw-admin.al-staging.com orch.al-staging.com repo.al-staging.com monitor.al-staging.com xylil.al-staging.com voicebot1.al-staging.com
   ProxyCommand ssh -W %h:%p gw-admin.al-staging.com
 
 Host gw-east.al-staging.com
@@ -103,7 +106,7 @@ Host !gw-central.al-staging.com *-central.al-staging.com
 Host gw-admin.apartmentlines.com
   Hostname gw-admin.apartmentlines.com
 
-Host !gw-admin.apartmentlines.com orch.apartmentlines.com repo.apartmentlines.com monitor.apartmentlines.com xylil.apartmentlines.com
+Host !gw-admin.apartmentlines.com orch.apartmentlines.com repo.apartmentlines.com monitor.apartmentlines.com xylil.apartmentlines.com voicebot1.apartmentlines.com
   ProxyCommand ssh -W %h:%p gw-admin.apartmentlines.com
 
 Host gw-east.apartmentlines.com
@@ -274,6 +277,13 @@ Host temp
   UserKnownHostsFile /dev/null
   #ForwardX11 yes
   #ForwardX11Trusted yes
+
+Host hermes
+  Hostname localhost
+  Port 10610
+  User root
+  StrictHostKeyChecking no
+  UserKnownHostsFile /dev/null
 
 Host vagrant-pijaz
 	Hostname localhost
@@ -463,6 +473,14 @@ Host xylil.local
   StrictHostKeyChecking no
   UserKnownHostsFile /dev/null
 
+Host voicebot1.local
+  Hostname localhost
+  Port 10510
+  User root
+  HostKeyAlias voicebot1.local
+  StrictHostKeyChecking no
+  UserKnownHostsFile /dev/null
+
 Host rails.local
   Hostname localhost
   Port 2296
@@ -566,12 +584,10 @@ Host beast
   HostKeyAlias beast
 
 Host remote-beast
-  Hostname 45.46.89.55
-  Port 10022
+  Hostname 10.10.10.10
+  Port 22
   User hunmonk
   HostKeyAlias remote-beast
-  StrictHostKeyChecking no
-  UserKnownHostsFile /dev/null
 
 Host remote-colossus
   Hostname 45.46.89.55
@@ -581,10 +597,19 @@ Host remote-colossus
   StrictHostKeyChecking no
   UserKnownHostsFile /dev/null
 
+Host prisma-tensordock
+  Hostname pvb.xylil.com
+  Port 22
+  User root
+  HostKeyAlias prisma-tensordock
+
 
 # Global defaults.
 Host *
   ServerAliveInterval 60
+  # TODO: Revisit after all servers run at least OpenSSH 10.6
+  KexAlgorithms sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,diffie-hellman-group14-sha256
+
 
 # These can be added to disable host checking
   #StrictHostKeyChecking no

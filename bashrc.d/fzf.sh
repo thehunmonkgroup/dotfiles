@@ -1,9 +1,19 @@
-FZF_PATH="$(brew --prefix)/opt/fzf"
+if command -v brew >/dev/null 2>&1; then
+  FZF_PATH="$(brew --prefix)/opt/fzf"
+  FZF_COMPLETIONS="${FZF_PATH}/shell/completion.bash"
+  FZF_KEYBINDINGS="${FZF_PATH}/shell/key-bindings.bash"
+else
+  USR_SHARE_DIR="/usr/share"
+  FZF_KEYBINDINGS="${USR_SHARE_DIR}/doc/fzf/examples/key-bindings.bash"
+  FZF_COMPLETIONS="${USR_SHARE_DIR}/bash-completion/completions/fzf"
+fi
 
 # Check if both fzf completion and key-bindings files exist before proceeding
-if [ -f "${FZF_PATH}/shell/completion.bash" ] && [ -f "${FZF_PATH}/shell/key-bindings.bash" ]; then
-    source "${FZF_PATH}/shell/completion.bash"
-    source "${FZF_PATH}/shell/key-bindings.bash"
+if [ -f "${FZF_COMPLETIONS}" ] && [ -f "${FZF_KEYBINDINGS}" ]; then
+    # shellcheck source=/dev/null
+    source "${FZF_COMPLETIONS}"
+    # shellcheck source=/dev/null
+    source "${FZF_KEYBINDINGS}"
 
     # Use ripgrep as the default source for fzf
     export FZF_DEFAULT_COMMAND='rg --files --no-ignore --hidden --follow --glob "!.git/*"'
@@ -19,12 +29,12 @@ if [ -f "${FZF_PATH}/shell/completion.bash" ] && [ -f "${FZF_PATH}/shell/key-bin
 
     # Custom path completion for common commands
     _fzf_compgen_path() {
-        rg --files --glob "!.git" . "${1}"
+        rg --files --hidden --follow --glob "!.git/*" "${1:-.}"
     }
 
     # Directory completion
     _fzf_compgen_dir() {
-        fdfind --type d --hidden --follow --exclude ".git" . "${1}"
+        fdfind --type d --hidden --follow --exclude ".git" . "${1:-.}"
     }
 
     # Command-specific preview window configuration for fzf completion

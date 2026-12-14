@@ -350,14 +350,24 @@
 ## Specify the language for voice using ISO 639-1 code (default: auto)
 #voice-language: en
 
+read:
+  - /home/hunmonk/git/coding-guidelines/comments.md
+
 dark-mode: true
 show-diffs: true
 auto-commits: false
 skip-sanity-check-repo: true
 suggest-shell-commands: false
-# model: o3-mini
-# reasoning-effort: high
-architect: true
-model: openrouter/deepseek/deepseek-r1
-editor-model: sonnet
-weak-model: openrouter/deepseek/deepseek-chat
+# architect: true
+
+# thinking-tokens: 16000
+reasoning-effort: high
+
+# model: sonnet
+# model: o4-mini
+# model: openrouter/deepseek/deepseek-r1
+# editor-model: sonnet
+# weak-model: openrouter/deepseek/deepseek-chat
+# model: gemini
+# model: o3
+model: gpt-5

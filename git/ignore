@@ -38,6 +38,12 @@
 # pyenv version files.
 .python-version
 
+# Python cache files.
+__pycache__
+
+# Flake8 config
+.flake8
+
 # pyright config files
 pyrightconfig.json
 
@@ -49,3 +55,5 @@ pyrightconfig.json
 
 # Env files
 .env
+
+**/.claude/settings.local.json
