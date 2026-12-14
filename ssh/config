@@ -584,12 +584,10 @@ Host beast
   HostKeyAlias beast
 
 Host remote-beast
-  Hostname 173.48.138.251
-  Port 10022
+  Hostname 10.10.10.10
+  Port 22
   User hunmonk
   HostKeyAlias remote-beast
-  StrictHostKeyChecking no
-  UserKnownHostsFile /dev/null
 
 Host remote-colossus
   Hostname 45.46.89.55
