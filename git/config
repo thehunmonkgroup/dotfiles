@@ -56,4 +56,4 @@
 	minus-emph-style = "bold \"#ffd6e0\" \"#704052\""
 	plus-emph-style = "bold \"#d5f5d5\" \"#3b6044\""
 [pull]
-	rebase = false
+	rebase = merges
