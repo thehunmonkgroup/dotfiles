@@ -34,7 +34,10 @@ op="${1}"
 
 update_staging_databases() {
   echo "Migrating production S3 databases to staging..."
-  ${HOME}/bin/al-s3-operations.sh update-staging-databases
+  if ! "${HOME}/bin/al-s3-operations.sh" update-staging-databases; then
+    echo "ERROR: could not migrate S3 databases to staging, aborting" >&2
+    return 1
+  fi
   echo "Testing database connection on ${DATA1_STAGING}..."
   ssh ${DATA1_STAGING} "mariadb -e 'SELECT 1'"
   if [ $? -eq 0 ]; then
@@ -114,10 +117,7 @@ update_local_databases() {
 
 case ${op} in
   execute)
-    update_staging_databases
-    if [ $? -eq 0 ]; then
-      update_local_databases
-    fi
+    update_staging_databases && update_local_databases
     ;;
   help)
     usage
