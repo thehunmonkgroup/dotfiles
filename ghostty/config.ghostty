@@ -22,6 +22,7 @@ link-url = true
 # Use default word boundaries, including quotes, brackets, and parentheses.
 selection-word-chars =
 scrollback-limit = 10000000
+desktop-notifications = true
 bell-features = no-system,no-audio
 
 keybind = alt+arrow_left=previous_tab
